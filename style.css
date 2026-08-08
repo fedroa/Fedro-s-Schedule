@@ -25,7 +25,8 @@
 }
 
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0; overflow-x:hidden;}
+select,input,textarea,button{ max-width:100%; }
 body{
   background: var(--paper);
   color: var(--ink);
@@ -225,6 +226,17 @@ h3{
   justify-content:space-between;
   align-items:center;
   margin-bottom:16px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.panel-head h2{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.panel-head select,
+.panel-head .lang-pair{
+  flex-shrink: 0;
+  max-width: 100%;
 }
 .panel-subhead{
   display:flex;
@@ -876,7 +888,25 @@ h3{
 @media (max-width: 860px){
   .app{ flex-direction:column; }
   .transcript-layout{ grid-template-columns:1fr; }
-  .main{ padding: 24px; padding-bottom: 96px; }
+  .main{ padding: 24px; padding-bottom: 96px; overflow-x:hidden; }
+
+  /* Keep transcript & lookup panel headers from overflowing narrow screens */
+  .transcript-panel .panel-head,
+  .lookup-panel .panel-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .transcript-panel .panel-head select,
+  .lookup-panel .panel-head .lang-pair{
+    width:100%;
+  }
+  .lang-pair{
+    flex-wrap:wrap;
+  }
+  .lang-pair select{
+    flex:1;
+    min-width:0;
+  }
 
   /* Mobile top bar replaces the sidebar's brand block */
   .mobile-topbar{
