@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIB Companion — International Business MSc, Wuhan University</title>
+
+<!-- ===== PWA ===== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#142942">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MIB Companion">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+SC:wght@600;700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- Puter.js: free, keyless AI (incl. Claude) used by the "Ask AI" feature below -->
+<script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- MOBILE TOP BAR (shown only on small screens) -->
+  <header class="mobile-topbar">
+    <span class="brand-mark">MIB</span>
+    <span class="brand-name">Companion</span>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">MIB</span>
+      <span class="brand-name">Companion</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item is-active" data-view="dashboard">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">⌂</span>
+        <span class="nav-text">Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="kurikulum">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">▦</span>
+        <span class="nav-text">Curriculum</span>
+      </button>
+      <button class="nav-item" data-view="courses">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">▣</span>
+        <span class="nav-text">Course</span>
+      </button>
+      <button class="nav-item" data-view="transcript">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">✎</span>
+        <span class="nav-text">
+          <span class="nav-text-full">Transcript &amp; translate</span>
+          <span class="nav-text-short">Transcript</span>
+        </span>
+      </button>
+      <button class="nav-item" data-view="schedule">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">▤</span>
+        <span class="nav-text">Schedule</span>
+      </button>
+      <button class="nav-item" data-view="notes">
+        <span class="nav-icon nav-icon--dot">◆</span>
+        <span class="nav-icon nav-icon--glyph" aria-hidden="true">✐</span>
+        <span class="nav-text">Note</span>
+      </button>
+    </nav>
+
+    <div class="lang-ticker" aria-hidden="true">
+      <div class="lang-ticker-track">
+        <span>Fedro Andreanto</span><span>→</span><span>Fedro Andreanto</span><span>→</span>
+        <span>Fedro Andreanto</span><span>→</span><span>Fedro Andreanto</span><span>→</span>
+        <span>Fedro Andreanto</span><span>→</span><span>Fedro Andreanto</span><span>→</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view is-active" id="view-dashboard">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Fedro's Schedule</p>
+          <h1>Schedule Tracker</h1>
+          <p class="sub">You're just getting started—create your own course &amp; Your topic, and check the official curriculum progress on the Curriculum tab.</p>
+        </div>
+      </header>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <p class="stat-label">Active Courses</p>
+          <p class="stat-value" id="stat-courses">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Curriculum credit hours completed</p>
+          <p class="stat-value" id="stat-credits">0<span class="stat-value-of">/36</span></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Session with transcript</p>
+          <p class="stat-value" id="stat-sessions">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Saved notes</p>
+          <p class="stat-value" id="stat-notes">0</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Courses</h2>
+          <button class="btn btn-primary" id="btn-add-course-dash">+ Add Course</button>
+        </div>
+        <div class="course-grid" id="dash-course-list"></div>
+        <p class="empty-hint" id="dash-empty-hint">There are no courses yet. Add one manually, or check the course in the Curriculum tab so it appears here automatically.</p>
+      </div>
+    </section>
+
+    <!-- ================= CURRICULUM ================= -->
+    <section class="view" id="view-kurikulum">
+      <header class="view-header kurikulum-header">
+        <div>
+          <p class="eyebrow">Official Syllabus &middot; Wuhan University</p>
+          <h1>Curriculum<span class="kurikulum-cn">国际商务硕士研究生课程表</span></h1>
+          <p class="sub">Check the boxes next to the courses you've taken. Checking them automatically adds them to “Courses” so you can enter the instructor, notes, and weekly topics there.</p>
+        </div>
+        <div class="kurikulum-progress">
+          <span class="kurikulum-progress-num"><span id="kurikulum-credits-done">0</span> / <span id="kurikulum-credits-total">36</span></span>
+          <span class="kurikulum-progress-label">Credits completed</span>
+        </div>
+      </header>
+
+      <div class="term-blocks" id="kurikulum-blocks"></div>
+    </section>
+
+    <!-- ================= COURSES ================= -->
+    <section class="view" id="view-courses">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Manage it yourself</p>
+          <h1>Courses &amp; topic</h1>
+          <p class="sub">Courses from the curriculum that have been checked automatically appear here (marked with the “Curriculum” badge). Don't know the full content yet? Just fill in what you can for now; you can rearrange them anytime.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-course">+ New Course</button>
+      </header>
+
+      <div class="course-full-list" id="course-full-list"></div>
+    </section>
+
+    <!-- ================= TRANSCRIPT & TRANSLATE ================= -->
+    <section class="view" id="view-transcript">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Classroom aids</p>
+          <h1>Transcript &amp; translate</h1>
+          <p class="sub">Paste the transcript of the lecture recording on the left. Search for or highlight any word or phrase you want to translate in the right panel.</p>
+        </div>
+      </header>
+
+      <div class="transcript-layout">
+
+        <div class="panel transcript-panel">
+          <div class="panel-head">
+            <h2>Class transcript</h2>
+            <select id="transcript-session">
+              <option value="">Select a session...</option>
+            </select>
+          </div>
+          <textarea id="transcript-input" placeholder="Paste or type the lecture transcript here. Each line will appear separately for easy reference."></textarea>
+
+          <div class="record-row">
+            <button class="btn btn-record" id="btn-record">🎤 Start recording</button>
+            <select id="record-lang">
+              <option value="zh-CN">Chinese (lecture)</option>
+              <option value="en-US">English</option>
+              <option value="id-ID">Indonesian</option>
+            </select>
+            <span class="record-status" id="record-status">Tap to record the lecture; text will be added to the transcript above.</span>
+          </div>
+
+          <div class="transcript-actions">
+            <button class="btn" id="btn-split-lines">Display one per line</button>
+            <button class="btn" id="btn-translate-all">Translate all lines</button>
+          </div>
+          <p class="hint" style="margin:-6px 0 10px">Tip: set the language pair on the right (e.g. CN → ID) before translating — each line and the "Translate all" button both use that pair.</p>
+          <div class="transcript-lines" id="transcript-lines"></div>
+
+          <div class="save-transcript-row">
+            <button class="btn" id="btn-save-transcript">💾 Save transcript to Notes</button>
+            <span class="save-status" id="save-transcript-status"></span>
+          </div>
+        </div>
+
+        <div class="panel lookup-panel">
+          <div class="panel-head">
+            <h2>Search &amp; translate</h2>
+            <div class="lang-pair">
+              <select id="lookup-source">
+                <option value="en">EN</option>
+                <option value="id">ID</option>
+                <option value="zh">CN</option>
+              </select>
+              <span>→</span>
+              <select id="lookup-target">
+                <option value="id">ID</option>
+                <option value="en">EN</option>
+                <option value="zh">CN</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="hint">Select the text in the transcript on the left, or type it directly here.</p>
+
+          <div class="lookup-input-row">
+            <input type="text" id="lookup-input" placeholder="Type a word or sentence...">
+            <button class="btn btn-primary" id="btn-lookup-translate">Translate</button>
+          </div>
+
+          <div class="lookup-result" id="lookup-result">
+            <p class="empty-hint">The translation will appear here.</p>
+          </div>
+
+          <div class="lookup-history">
+            <div class="panel-subhead">
+              <h3>Search history</h3>
+              <button class="btn-text" id="btn-clear-history">Delete all</button>
+            </div>
+            <div class="lookup-history-list" id="lookup-history-list"></div>
+          </div>
+
+          <div class="ask-ai">
+            <div class="panel-subhead">
+              <h3>Ask AI</h3>
+            </div>
+            <p class="hint">Don't understand a term or concept from the lecture? Ask here — or click "Ask AI" under any transcript line on the left.</p>
+            <div class="ask-ai-input-row">
+              <input type="text" id="ask-ai-input" placeholder="e.g. what does &quot;tariff escalation&quot; mean?">
+              <button class="btn btn-primary" id="btn-ask-ai">Ask</button>
+            </div>
+            <div class="ask-ai-result" id="ask-ai-result">
+              <p class="empty-hint">The answer will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SCHEDULE ================= -->
+    <section class="view" id="view-schedule">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Plan</p>
+          <h1>Schedule</h1>
+          <p class="sub">Keep track of your class schedule, assignment deadlines, or group meetings.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-schedule">+ Add to calendar</button>
+      </header>
+      <div class="schedule-list" id="schedule-list"></div>
+      <p class="empty-hint" id="schedule-empty-hint">There is no schedule yet. Add your first class.</p>
+    </section>
+
+    <!-- ================= NOTES ================= -->
+    <section class="view" id="view-notes">
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Personal Summary</p>
+          <h1>Note</h1>
+          <p class="sub">Write a summary or insight from each class.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-note">+ New Note</button>
+      </header>
+      <div class="notes-grid" id="notes-grid"></div>
+      <p class="empty-hint" id="notes-empty-hint">No records yet.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== Modal: add/edit course ===== -->
+<div class="modal-overlay" id="course-modal">
+  <div class="modal">
+    <h3 id="course-modal-title">New Course</h3>
+    <label>Course Name</label>
+    <input type="text" id="course-name" placeholder="mis. Global Business Strategy">
+    <label>Lecture (optional)</label>
+    <input type="text" id="course-lecturer" placeholder="mis. Prof. Amara Sato">
+    <label>Brief notes (optional)</label>
+    <textarea id="course-note" placeholder="Major topics, required reading, or other information you already know"></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="course-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="course-modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: add topic ===== -->
+<div class="modal-overlay" id="topic-modal">
+  <div class="modal">
+    <h3>Add a weekly topic</h3>
+    <label>Week</label>
+    <input type="text" id="topic-week" placeholder="mis. 3">
+    <label>Topic</label>
+    <input type="text" id="topic-title" placeholder="mis. Cross-cultural negotiation">
+    <div class="modal-actions">
+      <button class="btn" id="topic-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="topic-modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: add schedule ===== -->
+<div class="modal-overlay" id="schedule-modal">
+  <div class="modal">
+    <h3>New Agenda</h3>
+    <label>Title</label>
+    <input type="text" id="schedule-title" placeholder="mis. Kuis International Trade Policy">
+    <label>Date</label>
+    <input type="date" id="schedule-date">
+    <div class="modal-actions">
+      <button class="btn" id="schedule-modal-cancel">Batal</button>
+      <button class="btn btn-primary" id="schedule-modal-save">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: add note ===== -->
+<div class="modal-overlay" id="note-modal">
+  <div class="modal">
+    <h3>New Note</h3>
+    <label>Title</label>
+    <input type="text" id="note-title" placeholder="mis. Summary of Global Strategy class">
+    <label>Content</label>
+    <textarea id="note-body" placeholder="Write your summary here..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="note-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="note-modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch((err) => {
+        console.log("Service worker gagal terdaftar:", err);
+      });
+    });
+  }
+</script>
+<script src="script.js"></script>
+</body>
+</html>
